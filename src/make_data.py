@@ -13,4 +13,4 @@ df = pd.DataFrame({
 print(df)
 
 df.to_csv("../data/study_scores.csv", index = False)
-print("\nGespeichter unter: data/study_scores.csv")
+print("\nSaved under: ../data/study_scores.csv")

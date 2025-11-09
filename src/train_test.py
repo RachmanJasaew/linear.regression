@@ -1,24 +1,17 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression #y = w*x + b
+from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 
 # Daten laden
 df = pd.read_csv("../data/study_scores.csv")
 
 
-
 # Features (X) und Ziel (y) festlegen
 X = df[["study_hours"]]
 y = df["score"]
 
-"""plt.scatter(x = df["study_hours"], y = df["score"], color = "blue")
-plt.xlabel("Study Hours")
-plt.ylabel("Score")
-plt.title("Study Hours vs Score")
-plt.tight_layout()
-plt.show()"""
 
 # Train/Test-Split
 X_train, X_test, y_train, y_test = train_test_split(
@@ -42,7 +35,7 @@ r2 = r2_score(y_test, y_pred)
 
 print(f"w = {model.coef_[0]:.3f}")
 print(f"b = {model.intercept_:.3f}")
-print(f"MSE = {mse:.3f}") #wurzel von dem: punktabweichung
+print(f"MSE = {mse:.3f}")
 print(f"R² = {r2:.3f}")
 
 # Visualisierung
